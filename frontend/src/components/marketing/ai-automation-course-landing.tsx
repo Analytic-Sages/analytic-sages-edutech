@@ -245,7 +245,7 @@ export function AiAutomationCourseLanding() {
           <p className="mt-3 max-w-3xl text-muted-foreground">Work through the modules at your own pace. Open a module to explore its sessions, learning objectives, tools and practical project. There is no week-by-week schedule.</p>
           <div className="mt-9 space-y-4">
             {modules.map((module) => (
-              <Accordion key={module.number} type="single" collapsible className="rounded-xl border border-border/70 bg-background px-5 shadow-card">
+              <Accordion key={module.number} className="rounded-xl border border-border/70 bg-background px-5 shadow-card">
                 <AccordionItem value={module.number} className="border-0">
                   <AccordionTrigger className="py-5 text-left hover:no-underline [&>svg]:text-brand-orange">
                     <div className="flex min-w-0 items-start gap-4 pr-3">
