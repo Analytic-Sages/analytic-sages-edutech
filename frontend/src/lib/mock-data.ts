@@ -518,8 +518,7 @@ export const courses: Course[] = [
       { id: "l2", title: "Building Your First Backtest", duration: "30 min" },
       { id: "l3", title: "Risk Metrics That Matter", duration: "24 min" },
     ]),
-  },,
-
+  },
   {
     id: "6",
     slug: "ai-automation",
