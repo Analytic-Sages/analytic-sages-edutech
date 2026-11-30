@@ -327,7 +327,7 @@ export function AiAutomationCourseLanding() {
       {/* 9. Outcomes */}
       <section className="bg-[#0B1F3A] text-white">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-          <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">What You'll Leave With.</h2>
+          <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">What You Will Leave With.</h2>
           <p className="mt-3 max-w-2xl text-white/75">By the end of the programme, you should have practical experience with:</p>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {outcomes.map((item) => (
@@ -337,7 +337,7 @@ export function AiAutomationCourseLanding() {
               </li>
             ))}
           </ul>
-          <p className="mt-10 font-heading text-xl font-semibold">Most importantly: you'll have built working systems.</p>
+          <p className="mt-10 font-heading text-xl font-semibold">Most importantly: you will have built working systems.</p>
         </div>
       </section>
 
