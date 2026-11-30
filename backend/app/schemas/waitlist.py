@@ -6,7 +6,7 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 # Contact fields that must be present on the user's profile before joining.
-REQUIRED_WAITLIST_FIELDS = ("phone_number", "discord_username", "telegram_username")
+REQUIRED_WAITLIST_FIELDS = ("phone_number", "telegram_username")
 
 
 class WaitlistJoinRequest(BaseModel):
