@@ -1,7 +1,6 @@
 "use client";
 
-import Image from "next/image";
-import { ArrowRight, Check, ChevronDown, Code2, Layers3, Workflow } from "lucide-react";
+import { ArrowRight, BrainCircuit, Bot, Boxes, Check, Code2, Layers3, MessageCircle, Workflow } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -147,8 +146,25 @@ export function AiAutomationCourseLanding() {
             <p className="mt-4 text-xs text-white/55">Learn at your own pace. No weekly schedule or cohort timetable.</p>
           </div>
           <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-white shadow-float">
-              <Image src="/ai-automation-hero.webp" alt="AI automation system connecting AI models, workflows, agents, messaging and blockchain data" fill priority className="object-cover" sizes="(max-width: 1024px) 100vw, 48vw" />
+            <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white p-5 shadow-float sm:p-8">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,130,32,0.10),transparent_58%)]" />
+              <div className="relative grid w-full grid-cols-[1fr_1.1fr_1fr] items-center gap-2 sm:gap-4">
+                <div className="grid gap-3">
+                  <div className="rounded-xl border border-slate-200 bg-white p-3 text-center text-[#101A8A] shadow-lg"><BrainCircuit className="mx-auto size-7 text-brand-orange" /><p className="mt-2 text-[10px] font-bold sm:text-xs">AI Models</p></div>
+                  <div className="rounded-xl border border-slate-200 bg-white p-3 text-center text-[#101A8A] shadow-lg"><MessageCircle className="mx-auto size-7 text-brand-orange" /><p className="mt-2 text-[10px] font-bold sm:text-xs">Messaging</p></div>
+                </div>
+                <div className="relative flex aspect-square items-center justify-center rounded-[2rem] border border-slate-200 bg-white shadow-[0_20px_45px_rgba(16,26,138,0.16)]">
+                  <div className="absolute inset-x-3 bottom-[-10px] h-5 rounded-b-[1.5rem] bg-brand-orange shadow-md" />
+                  <div className="relative flex size-[78%] items-center justify-center rounded-[1.5rem] border border-orange-200 bg-gradient-to-br from-white to-orange-50">
+                    <span className="font-heading text-5xl font-black italic tracking-tighter text-brand-orange sm:text-7xl">AI</span>
+                  </div>
+                </div>
+                <div className="grid gap-3">
+                  <div className="rounded-xl border border-slate-200 bg-white p-3 text-center text-[#101A8A] shadow-lg"><Workflow className="mx-auto size-7 text-brand-orange" /><p className="mt-2 text-[10px] font-bold sm:text-xs">Workflows</p></div>
+                  <div className="rounded-xl border border-slate-200 bg-white p-3 text-center text-[#101A8A] shadow-lg"><Bot className="mx-auto size-7 text-brand-orange" /><p className="mt-2 text-[10px] font-bold sm:text-xs">Agents & RAG</p></div>
+                  <div className="rounded-xl border border-slate-200 bg-white p-3 text-center text-[#101A8A] shadow-lg"><Boxes className="mx-auto size-7 text-brand-orange" /><p className="mt-2 text-[10px] font-bold sm:text-xs">Blockchain Data</p></div>
+                </div>
+              </div>
             </div>
             <p className="mt-3 text-center text-xs text-white/55">One connected system: models, workflows, agents, messaging and data.</p>
           </div>
