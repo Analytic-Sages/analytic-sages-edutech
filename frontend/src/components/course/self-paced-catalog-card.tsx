@@ -19,8 +19,9 @@ export function SelfPacedCatalogCard({
   const thumb = course.slug === "ai-automation"
     ? "/AI%20Automation.png"
     : course.thumbnail || "/dune-analytics-practical-sql-dashboard-techniques.png";
+  const displayPrice = course.slug === "ai-automation" ? 100 : course.price;
   const offer = {
-    price: course.price,
+    price: displayPrice,
     currency: course.currency,
     is_free: course.is_free,
     comingSoon,
@@ -44,7 +45,7 @@ export function SelfPacedCatalogCard({
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
         <CatalogOfferBadges
-          price={course.price}
+          price={displayPrice}
           currency={course.currency}
           is_free={course.is_free}
           comingSoon={comingSoon}
