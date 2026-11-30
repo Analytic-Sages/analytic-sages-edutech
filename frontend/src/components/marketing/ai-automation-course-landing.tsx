@@ -195,12 +195,15 @@ export function AiAutomationCourseLanding() {
             <h2 className="mt-4 font-heading text-2xl font-semibold tracking-tight text-white/95 sm:text-3xl">Build intelligent workflows. Deploy real systems.</h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">Learn how AI models, workflow tools, agents and real-world data work together. Build automations, deploy intelligent systems and develop a capstone you can package as a service.</p>
             <p className="mt-5 text-sm font-medium tracking-wide text-brand-orange">5 Modules · 30 Sessions · Self-Paced Learning</p>
-            <p className="mt-2 text-lg font-semibold text-white">Tuition: $100 USD</p>
             <p className="mt-2 text-sm text-white/65">Learn · Build · Integrate · Deploy</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/waitlist/ai-automation" size="lg" className="h-12 bg-brand-orange px-8 text-base text-white hover:bg-brand-orange/90">Join the Waitlist <ArrowRight className="ml-2 size-4" /></ButtonLink>
-              <ButtonLink href="#curriculum" size="lg" variant="outline" className="h-12 border-white/30 bg-transparent px-8 text-base text-white hover:bg-white/10">Explore the Curriculum</ButtonLink>
-              <ButtonLink href="/courses" size="lg" variant="ghost" className="h-12 px-4 text-white hover:bg-white/10 hover:text-white">Browse Courses</ButtonLink>
+            <div className="mt-6 max-w-md rounded-lg border border-white/15 bg-white/5 px-4 py-4 backdrop-blur-sm">
+              <p className="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl">$100.00</p>
+              <p className="mt-1 text-sm font-medium text-brand-orange">Waitlist now open</p>
+              <p className="mt-2 text-sm leading-relaxed text-white/80">Join the waitlist to be among the first to hear when the AI Automation programme launches.</p>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <ButtonLink href="/waitlist/ai-automation" size="lg" className="h-12 bg-brand-orange px-8 text-base text-white hover:bg-brand-orange/90">Join the waitlist <ArrowRight className="ml-2 size-4" /></ButtonLink>
+              <ButtonLink href="#curriculum" size="lg" variant="outline" className="h-12 border-white/30 bg-transparent px-8 text-base text-white hover:bg-white/10">View Curriculum</ButtonLink>
             </div>
             <p className="mt-4 text-xs text-white/55">Learn at your own pace. No weekly schedule or cohort timetable.</p>
           </div>
@@ -425,6 +428,23 @@ export function AiAutomationCourseLanding() {
             </AccordionItem>
           ))}
         </Accordion>
+      </section>
+
+      {/* Pricing & payment */}
+      <section id="pricing" className="scroll-mt-24 border-t border-border/60 bg-[#F7F9FC] dark:bg-transparent">
+        <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 sm:py-20">
+          <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">Pricing &amp; payment</h2>
+          <div className="mt-10 border border-border/70 bg-background px-6 py-8 sm:px-10">
+            <p className="font-heading text-4xl font-bold text-[#0B1F3A] dark:text-foreground">$100.00</p>
+            <p className="mt-2 text-sm font-medium text-brand-orange">Waitlist now open</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">The AI Automation Programme tuition is $100 USD. Join the waitlist to be notified when enrolment opens.</p>
+            <p className="mt-2 text-sm text-muted-foreground">Payment instructions and available payment options will be shared when enrolment opens.</p>
+            <ButtonLink href="/waitlist/ai-automation" size="lg" className="mt-8 h-12 bg-brand-orange px-10 text-base text-white hover:bg-brand-orange/90">
+              Join the waitlist
+              <ArrowRight className="ml-2 size-4" />
+            </ButtonLink>
+          </div>
+        </div>
       </section>
 
       {/* Final CTA */}
