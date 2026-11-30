@@ -80,6 +80,14 @@ def list_public_cohorts(
     return classroom.list_public_cohorts()
 
 
+@router.get("/public/cohorts/{slug}/waitlist", response_model=PublicCohortCard)
+def get_public_waitlist_cohort(
+    slug: str,
+    classroom: ClassroomService = Depends(get_classroom_service),
+) -> PublicCohortCard:
+    """Public waitlist lookup; includes draft cohorts configured for waitlist."""
+    return classroom.get_public_waitlist_cohort(slug)
+
 @router.get("/sessions", response_model=list[LiveSessionPublic])
 def list_my_sessions(
     current_user: CurrentUser,
