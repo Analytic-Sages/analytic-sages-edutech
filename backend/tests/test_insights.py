@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import uuid
+from datetime import UTC, datetime, timedelta
 
 from fastapi.testclient import TestClient
 
@@ -12,6 +13,7 @@ from app.main import app
 from app.models.article import Article, ArticleStatus, AuthorProfile
 from app.models.user import User
 from app.services.email import EmailService
+from app.services.insights import InsightService
 from app.services.seed_insights import seed_insights_articles
 
 client = TestClient(app)
@@ -455,3 +457,120 @@ def test_seeded_articles_are_marked_already_sent():
         assert article.newsletter_sent_at is not None
     finally:
         db.close()
+
+
+
+def test_editor_can_schedule_cancel_and_auto_publish_insight(monkeypatch):
+    email = f"scheduled-insight-{uuid.uuid4()}@example.com"
+    _cleanup_user(email)
+    editor = _make_user(email, UserRole.EDITOR)
+    sent: list[dict] = []
+    monkeypatch.setattr(EmailService, "send_insight_newsletter", lambda self, **kwargs: sent.append(kwargs) or True)
+    article_id = None
+    slug = None
+    try:
+        created = client.post(
+            "/api/v1/studio/articles",
+            headers=_auth(editor),
+            json={
+                "title": "Scheduled Insights Publishing Test",
+                "excerpt": "Scheduled publication test.",
+                "category": "Research",
+                "body": {"version": 1, "blocks": [{"type": "paragraph", "text": "Scheduled article content."}]},
+            },
+        )
+        assert created.status_code == 201, created.text
+        article_id = created.json()["id"]
+        slug = created.json()["slug"]
+
+        scheduled_for = datetime.now(UTC) + timedelta(minutes=5)
+        scheduled = client.post(
+            f"/api/v1/studio/articles/{article_id}/schedule",
+            headers=_auth(editor),
+            json={"scheduled_at": scheduled_for.isoformat()},
+        )
+        assert scheduled.status_code == 200, scheduled.text
+        assert scheduled.json()["status"] == "scheduled"
+        assert scheduled.json()["scheduled_at"] is not None
+        assert client.get(f"/api/v1/insights/{slug}").status_code == 404
+
+        cancelled = client.post(
+            f"/api/v1/studio/articles/{article_id}/cancel-schedule",
+            headers=_auth(editor),
+        )
+        assert cancelled.status_code == 200
+        assert cancelled.json()["status"] == "draft"
+        assert cancelled.json()["scheduled_at"] is None
+
+        scheduled = client.post(
+            f"/api/v1/studio/articles/{article_id}/schedule",
+            headers=_auth(editor),
+            json={"scheduled_at": (datetime.now(UTC) + timedelta(minutes=5)).isoformat()},
+        )
+        assert scheduled.status_code == 200
+
+        db = SessionLocal()
+        try:
+            article = db.query(Article).filter(Article.id == article_id).one()
+            article.scheduled_at = datetime.now(UTC) - timedelta(seconds=1)
+            db.commit()
+        finally:
+            db.close()
+
+        db = SessionLocal()
+        try:
+            count = InsightService(db, EmailService(get_settings())).publish_due_scheduled(limit=20)
+            assert count == 1
+        finally:
+            db.close()
+
+        published = client.get(f"/api/v1/insights/{slug}")
+        assert published.status_code == 200
+        assert len(sent) == 1
+        db = SessionLocal()
+        try:
+            article = db.query(Article).filter(Article.id == article_id).one()
+            assert article.status == ArticleStatus.PUBLISHED
+            assert article.scheduled_at is None
+            assert article.newsletter_sent_at is not None
+        finally:
+            db.close()
+    finally:
+        if article_id:
+            db = SessionLocal()
+            try:
+                db.query(Article).filter(Article.id == article_id).delete()
+                db.commit()
+            finally:
+                db.close()
+        _cleanup_user(email)
+
+
+def test_only_publishers_can_schedule_insights():
+    author_email = f"scheduled-author-{uuid.uuid4()}@example.com"
+    _cleanup_user(author_email)
+    author = _make_user(author_email, UserRole.AUTHOR)
+    article_id = None
+    try:
+        created = client.post(
+            "/api/v1/studio/articles",
+            headers=_auth(author),
+            json={"title": "Author Cannot Schedule", "body": {"version": 1, "blocks": []}},
+        )
+        assert created.status_code == 201, created.text
+        article_id = created.json()["id"]
+        response = client.post(
+            f"/api/v1/studio/articles/{article_id}/schedule",
+            headers=_auth(author),
+            json={"scheduled_at": (datetime.now(UTC) + timedelta(hours=1)).isoformat()},
+        )
+        assert response.status_code == 403
+    finally:
+        if article_id:
+            db = SessionLocal()
+            try:
+                db.query(Article).filter(Article.id == article_id).delete()
+                db.commit()
+            finally:
+                db.close()
+        _cleanup_user(author_email)
