@@ -192,6 +192,34 @@ def test_admin_can_export_waitlist_entries():
     _cleanup()
 
 
+
+def test_public_waitlist_lookup_includes_draft_waitlist_cohort():
+    _cleanup()
+    cohort = _seed_cohort(started=False, waitlist_flag=True)
+
+    db = SessionLocal()
+    try:
+        row = db.scalar(select(Cohort).where(Cohort.id == cohort.id))
+        assert row is not None
+        row.status = CohortStatus.DRAFT
+        db.commit()
+    finally:
+        db.close()
+
+    response = client.get(f"/api/v1/classroom/public/cohorts/{COHORT_SLUG}/waitlist")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["slug"] == COHORT_SLUG
+    assert body["status"] == "draft"
+    assert body["waitlist_open"] is True
+
+    # Draft waitlist cohorts must not appear in the instructor-led catalogue.
+    catalog = client.get("/api/v1/classroom/public/cohorts")
+    assert catalog.status_code == 200
+    assert all(item["slug"] != COHORT_SLUG for item in catalog.json())
+    _cleanup()
+
+
 def test_waitlist_flag_and_auto_open_when_started():
     _cleanup()
     # Explicit flag off, not started → closed.
