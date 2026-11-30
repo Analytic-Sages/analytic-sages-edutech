@@ -212,6 +212,11 @@ export function AiAutomationCourseLanding() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">What you will be able to do</h2>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2">{outcomes.map((item) => <li key={item} className="flex gap-3 rounded-lg border border-border/70 p-4 text-sm leading-relaxed"><Check className="mt-0.5 size-4 shrink-0 text-brand-orange" strokeWidth={2.5} />{item}</li>)}</ul>
+      </section>
+
       <section className="bg-[#0B1F3A] text-white">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">The connected AI automation stack</h2>
