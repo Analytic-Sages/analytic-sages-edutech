@@ -162,6 +162,7 @@ class InsightService:
             og_image_url=article.og_image_url,
             read_time_minutes=article.read_time_minutes,
             published_at=article.published_at,
+            scheduled_at=article.scheduled_at,
             created_at=article.created_at,
             updated_at=article.updated_at,
             author=self._author_public(article),
@@ -252,6 +253,7 @@ class InsightService:
                 content_type=row.content_type or "Blog",
                 updated_at=row.updated_at,
                 published_at=row.published_at,
+                scheduled_at=row.scheduled_at,
                 author_name=self._author_public(row).name,
             )
             for row in rows
@@ -359,7 +361,8 @@ class InsightService:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Unarchive before publishing")
         should_notify = article.newsletter_sent_at is None
         article.status = ArticleStatus.PUBLISHED
-        article.published_at = article.published_at or datetime.now(UTC)
+        article.scheduled_at = None
+        article.published_at = datetime.now(UTC)
         if should_notify and self.email_service:
             sent = self.email_service.send_insight_newsletter(
                 title=article.title,
@@ -378,11 +381,78 @@ class InsightService:
         self.db.refresh(article)
         return self._studio(article, user)
 
+    def schedule(self, user: User, article_id: UUID, scheduled_at: datetime) -> ArticleStudio:
+        if not self.is_publisher(user):
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Only editors can schedule articles")
+        if scheduled_at.tzinfo is None:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Publication time must include a timezone")
+        if scheduled_at <= datetime.now(UTC):
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Choose a publication time in the future")
+        article = self._get_for_user(user, article_id)
+        if article.status == ArticleStatus.ARCHIVED:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Unarchive before scheduling")
+        article.status = ArticleStatus.SCHEDULED
+        article.scheduled_at = scheduled_at.astimezone(UTC)
+        article.published_at = None
+        self.db.commit()
+        self.db.refresh(article)
+        return self._studio(article, user)
+
+    def cancel_schedule(self, user: User, article_id: UUID) -> ArticleStudio:
+        if not self.is_publisher(user):
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Only editors can cancel scheduled articles")
+        article = self._get_for_user(user, article_id)
+        if article.status != ArticleStatus.SCHEDULED:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Article is not scheduled")
+        article.status = ArticleStatus.DRAFT
+        article.scheduled_at = None
+        self.db.commit()
+        self.db.refresh(article)
+        return self._studio(article, user)
+
+    def publish_due_scheduled(self, *, limit: int = 20) -> int:
+        """Publish due articles with row locks so concurrent workers cannot double-send."""
+        now = datetime.now(UTC)
+        articles = self.db.scalars(
+            select(Article)
+            .where(
+                Article.status == ArticleStatus.SCHEDULED,
+                Article.scheduled_at.is_not(None),
+                Article.scheduled_at <= now,
+            )
+            .order_by(Article.scheduled_at.asc())
+            .with_for_update(skip_locked=True)
+            .limit(limit)
+        ).all()
+        published = 0
+        for article in articles:
+            article.status = ArticleStatus.PUBLISHED
+            article.published_at = now
+            article.scheduled_at = None
+            if article.newsletter_sent_at is None and self.email_service:
+                sent = self.email_service.send_insight_newsletter(
+                    title=article.title,
+                    excerpt=article.excerpt,
+                    byline=article.byline_name,
+                    slug=article.slug,
+                )
+                if sent:
+                    article.newsletter_sent_at = datetime.now(UTC)
+                else:
+                    logger.warning("Scheduled article %s published but newsletter send failed", article.slug)
+            published += 1
+        if published:
+            self.db.commit()
+        else:
+            self.db.rollback()
+        return published
+
     def unpublish(self, user: User, article_id: UUID) -> ArticleStudio:
         if not self.is_publisher(user):
             raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Authors cannot unpublish")
         article = self._get_for_user(user, article_id)
         article.status = ArticleStatus.DRAFT
+        article.scheduled_at = None
         self.db.commit()
         self.db.refresh(article)
         return self._studio(article, user)
@@ -401,6 +471,7 @@ class InsightService:
             raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Authors cannot archive")
         article = self._get_for_user(user, article_id)
         article.status = ArticleStatus.ARCHIVED
+        article.scheduled_at = None
         self.db.commit()
         self.db.refresh(article)
         return self._studio(article, user)
