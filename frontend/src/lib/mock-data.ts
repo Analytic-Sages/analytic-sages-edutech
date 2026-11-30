@@ -532,7 +532,7 @@ export const courses: Course[] = [
     difficulty: "Beginner",
     duration: "Coming soon",
     lessonsCount: 0,
-    price: 0,
+    price: 100,
     currency: "USD",
     comingSoon: true,
     instructor: {
