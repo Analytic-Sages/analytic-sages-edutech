@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, Check, Code2, Layers3, Workflow } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
