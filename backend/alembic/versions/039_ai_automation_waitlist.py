@@ -1,7 +1,7 @@
 """Seed the AI Automation self-paced programme waitlist.
 
 Revision ID: 039_ai_automation_waitlist
-Revises: 038_session_recordings
+Revises: 039_realtimekit_attendance, 051_sql_excel_nov_dates
 Create Date: 2026-11-30
 """
 
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision: str = "039_ai_automation_waitlist"
-down_revision: Union[str, None] = "038_session_recordings"
+down_revision: Union[str, Sequence[str], None] = ("039_realtimekit_attendance", "051_sql_excel_nov_dates")
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
