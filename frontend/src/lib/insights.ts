@@ -42,7 +42,7 @@ export type InsightArticle = InsightCard & {
   related: InsightCard[];
 };
 
-export type ArticleStatus = "draft" | "pending_review" | "published" | "archived";
+export type ArticleStatus = "draft" | "pending_review" | "scheduled" | "published" | "archived";
 
 export type ArticleBlock =
   | { type: "paragraph"; text: string }
@@ -90,6 +90,7 @@ export type InsightStudio = {
   og_image_url: string | null;
   read_time_minutes: number;
   published_at: string | null;
+  scheduled_at: string | null;
   created_at: string;
   updated_at: string;
   author: InsightAuthor;
@@ -108,6 +109,7 @@ export type InsightStudioRow = {
   content_type: string;
   updated_at: string;
   published_at: string | null;
+  scheduled_at: string | null;
   author_name: string;
 };
 
@@ -190,6 +192,17 @@ export function submitStudioArticle(id: string) {
 
 export function publishStudioArticle(id: string) {
   return apiFetch<InsightStudio>(`/api/v1/studio/articles/${id}/publish`, { method: "POST" });
+}
+
+export function scheduleStudioArticle(id: string, scheduledAt: string) {
+  return apiFetch<InsightStudio>(`/api/v1/studio/articles/${id}/schedule`, {
+    method: "POST",
+    body: JSON.stringify({ scheduled_at: scheduledAt }),
+  });
+}
+
+export function cancelStudioArticleSchedule(id: string) {
+  return apiFetch<InsightStudio>(`/api/v1/studio/articles/${id}/cancel-schedule`, { method: "POST" });
 }
 
 export function unpublishStudioArticle(id: string) {
