@@ -555,7 +555,7 @@ def test_only_publishers_can_schedule_insights():
         created = client.post(
             "/api/v1/studio/articles",
             headers=_auth(author),
-            json={"title": "Author Cannot Schedule", "body": {"version": 1, "blocks": []}},
+            json={"title": "Author Cannot Schedule", "body": {"version": 1, "blocks": [{"type": "paragraph", "text": "Author permission test."}]}},
         )
         assert created.status_code == 201, created.text
         article_id = created.json()["id"]
