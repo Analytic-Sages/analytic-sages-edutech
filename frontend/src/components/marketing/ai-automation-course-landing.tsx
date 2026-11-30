@@ -195,6 +195,7 @@ export function AiAutomationCourseLanding() {
             <h2 className="mt-4 font-heading text-2xl font-semibold tracking-tight text-white/95 sm:text-3xl">Build intelligent workflows. Deploy real systems.</h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">Learn how AI models, workflow tools, agents and real-world data work together. Build automations, deploy intelligent systems and develop a capstone you can package as a service.</p>
             <p className="mt-5 text-sm font-medium tracking-wide text-brand-orange">5 Modules · 30 Sessions · Self-Paced Learning</p>
+            <p className="mt-2 text-lg font-semibold text-white">Tuition: $100 USD</p>
             <p className="mt-2 text-sm text-white/65">Learn · Build · Integrate · Deploy</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/waitlist/ai-automation" size="lg" className="h-12 bg-brand-orange px-8 text-base text-white hover:bg-brand-orange/90">Join the Waitlist <ArrowRight className="ml-2 size-4" /></ButtonLink>
