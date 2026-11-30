@@ -462,6 +462,7 @@ class InsightService:
             raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Authors cannot change review status")
         article = self._get_for_user(user, article_id)
         article.status = ArticleStatus.DRAFT
+        article.scheduled_at = None
         self.db.commit()
         self.db.refresh(article)
         return self._studio(article, user)
