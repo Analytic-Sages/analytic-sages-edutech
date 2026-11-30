@@ -32,6 +32,7 @@ export function catalogOfferBadgeLabel(course: CatalogPriceInput): string {
 /** Footer amount/status next to the catalog CTA. */
 export function catalogFooterPriceLabel(course: CatalogPriceInput): string {
   if (catalogIsFree(course)) return "FREE";
+  if (course.price > 0) return catalogPriceLabel(course);
   if (course.comingSoon) return "Launching soon";
   return catalogPriceLabel(course);
 }
