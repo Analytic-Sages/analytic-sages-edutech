@@ -48,6 +48,11 @@ type DraftSnapshot = {
   savedAt: number;
 };
 
+function toLocalDateTimeInput(value: Date) {
+  const pad = (part: number) => String(part).padStart(2, "0");
+  return `${value.getFullYear()}-${pad(value.getMonth() + 1)}-${pad(value.getDate())}T${pad(value.getHours())}:${pad(value.getMinutes())}`;
+}
+
 function draftKey(articleId: string) {
   return `insights-draft-${articleId}`;
 }
@@ -90,7 +95,7 @@ export function InsightComposer({ article, workspace }: Props) {
   );
   const [status, setStatus] = useState(article.status);
   const [scheduledAt, setScheduledAt] = useState(
-    article.scheduled_at ? new Date(article.scheduled_at).toISOString().slice(0, 16) : ""
+    article.scheduled_at ? toLocalDateTimeInput(new Date(article.scheduled_at)) : ""
   );
   const autosaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const skipNextSnapshot = useRef(true);
@@ -203,7 +208,7 @@ export function InsightComposer({ article, workspace }: Props) {
     try {
       const next = await scheduleStudioArticle(article.id, publicationDate.toISOString());
       setStatus(next.status);
-      setScheduledAt(next.scheduled_at ? new Date(next.scheduled_at).toISOString().slice(0, 16) : scheduledAt);
+      setScheduledAt(next.scheduled_at ? toLocalDateTimeInput(new Date(next.scheduled_at)) : scheduledAt);
       setNotice("Article scheduled for publication.");
     } catch (err) {
       setError(err instanceof ApiError ? err.detail : "Could not schedule article");
@@ -411,7 +416,7 @@ export function InsightComposer({ article, workspace }: Props) {
                   id="scheduled-at"
                   type="datetime-local"
                   value={scheduledAt}
-                  min={new Date(Date.now() + 60_000).toISOString().slice(0, 16)}
+                  min={toLocalDateTimeInput(new Date(Date.now() + 60_000))}
                   onChange={(event) => setScheduledAt(event.target.value)}
                   disabled={saving}
                 />
