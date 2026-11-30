@@ -16,7 +16,9 @@ export function SelfPacedCatalogCard({
   comingSoon?: boolean;
 }) {
   const href = `/courses/${course.slug}`;
-  const thumb = course.thumbnail || "/dune-analytics-practical-sql-dashboard-techniques.png";
+  const thumb = course.slug === "ai-automation"
+    ? "/ai-automation-course-card.webp"
+    : course.thumbnail || "/dune-analytics-practical-sql-dashboard-techniques.png";
   const offer = {
     price: course.price,
     currency: course.currency,
