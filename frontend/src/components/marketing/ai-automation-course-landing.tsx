@@ -123,8 +123,68 @@ const capstoneTracks = [
 ];
 
 export function AiAutomationCourseLanding() {
+  const definitionItems = [
+    "Large language models and structured prompts",
+    "Workflow triggers, actions and conditions",
+    "APIs and connected business applications",
+    "AI agents, tools and memory",
+    "Document retrieval and vector stores",
+    "On-chain data and external data sources",
+    "Error handling, retries and monitoring",
+    "Messaging, reporting and service delivery",
+  ];
+
+  const systemFlow = [
+    "Prompt design and model selection",
+    "Workflow orchestration with n8n, Zapier or Make",
+    "API and application integrations",
+    "Agent reasoning, tools, memory and RAG",
+    "Business or blockchain data processing",
+    "Alerts, reports and user-facing delivery",
+    "Testing, monitoring and continuous improvement",
+  ];
+
+  const careers = [
+    "AI Automation Specialist",
+    "Workflow Automation Developer",
+    "AI Agent Developer",
+    "AI Solutions Consultant",
+    "Business Process Automation Consultant",
+    "No-Code / Low-Code Automation Builder",
+    "AI Operations Specialist",
+    "Independent Automation Service Provider",
+  ];
+
+  const faqs = [
+    {
+      question: "Is this programme self-paced?",
+      answer: "Yes. You can work through the five modules and 30 sessions at your own pace. There is no weekly timetable or cohort schedule.",
+    },
+    {
+      question: "Do I need programming experience?",
+      answer: "The programme starts with foundations and introduces no-code and low-code workflow tools before moving into APIs, agents and blockchain data integrations. A willingness to experiment and follow technical instructions is important.",
+    },
+    {
+      question: "What tools will I use?",
+      answer: "The curriculum includes ChatGPT, Claude, Gemini, n8n, Zapier, Make, Flowise, CrewAI, Supabase, Google Sheets, Airtable, Telegram, Dune, CoinGecko, Etherscan, Moralis and Alchemy.",
+    },
+    {
+      question: "What will I build?",
+      answer: "You will build reusable prompt templates, connected app workflows, AI agents, document Q&A systems, business automations and an AI-powered blockchain monitoring capstone.",
+    },
+    {
+      question: "Does the programme include practical projects?",
+      answer: "Yes. Each module includes a practical project, and the final module culminates in a capstone that connects live data, automation, AI analysis and delivery.",
+    },
+    {
+      question: "Will I be able to sell automation services?",
+      answer: "The programme includes service packaging in the final session. You will define a niche, identify potential first clients and prepare a one-page service offer. Commercial outcomes depend on your execution and market.",
+    },
+  ];
+
   return (
     <main className="bg-background pb-24 text-foreground md:pb-0">
+      {/* 1. Hero — shared programme-page layout */}
       <section className="relative overflow-hidden border-b border-[#0B1F3A]/10">
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0B1F3A] via-[#122A4A] to-[#0B1F3A]" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(245,130,32,0.2),transparent_45%)]" />
@@ -134,169 +194,248 @@ export function AiAutomationCourseLanding() {
             <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.15rem] lg:leading-[1.1]">AI Automation Programme</h1>
             <h2 className="mt-4 font-heading text-2xl font-semibold tracking-tight text-white/95 sm:text-3xl">Build intelligent workflows. Deploy real systems.</h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">Learn how AI models, workflow tools, agents and real-world data work together. Build automations, deploy intelligent systems and develop a capstone you can package as a service.</p>
-            <div className="mt-7 flex flex-wrap gap-2">
-              <Badge className="border border-white/20 bg-white/10 text-white hover:bg-white/10">5 Modules</Badge>
-              <Badge className="border border-white/20 bg-white/10 text-white hover:bg-white/10">30 Sessions</Badge>
-              <Badge className="border border-white/20 bg-white/10 text-white hover:bg-white/10">Self-Paced</Badge>
-            </div>
-            <p className="mt-5 text-sm font-medium tracking-wide text-brand-orange">Learn · Build · Integrate · Deploy</p>
+            <p className="mt-5 text-sm font-medium tracking-wide text-brand-orange">5 Modules · 30 Sessions · Self-Paced Learning</p>
+            <p className="mt-2 text-sm text-white/65">Learn · Build · Integrate · Deploy</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="#curriculum" size="lg" className="h-12 bg-brand-orange px-7 text-base text-white hover:bg-brand-orange/90">Explore the Curriculum <ArrowRight className="ml-2 size-4" /></ButtonLink>
-              <ButtonLink href="/courses" size="lg" variant="outline" className="h-12 border-white/30 bg-transparent px-7 text-base text-white hover:bg-white/10">Browse Courses</ButtonLink>
+              <ButtonLink href="#curriculum" size="lg" className="h-12 bg-brand-orange px-8 text-base text-white hover:bg-brand-orange/90">Explore the Curriculum <ArrowRight className="ml-2 size-4" /></ButtonLink>
+              <ButtonLink href="/courses" size="lg" variant="outline" className="h-12 border-white/30 bg-transparent px-8 text-base text-white hover:bg-white/10">Browse Courses</ButtonLink>
             </div>
             <p className="mt-4 text-xs text-white/55">Learn at your own pace. No weekly schedule or cohort timetable.</p>
           </div>
           <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
             <div className="relative aspect-[16/10] overflow-hidden border border-white/10 shadow-float">
-              <Image
-                src="/ai-automation-course-card.webp"
-                alt="AI Automation Programme — AI Hub with Connected Categories"
-                fill
-                className="object-cover"
-                priority
-                sizes="(max-width: 1024px) 100vw, 45vw"
-              />
+              <Image src="/ai-automation-course-card.webp" alt="AI Automation Programme — AI Hub with Connected Categories" fill className="object-cover" priority sizes="(max-width: 1024px) 100vw, 45vw" />
             </div>
           </div>
         </div>
       </section>
 
+      {/* 2. Problem / opportunity */}
       <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-orange">From tools to working systems</p>
-        <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl">AI automation is more than connecting apps.</h2>
-        <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground">Useful automation combines the right model, a reliable workflow, the context and tools an agent needs, and a clear way to deliver the result. This programme takes you from prompt foundations to integrated systems you can test, operate and improve.</p>
-        <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">AI Automation Is More Than Connecting Apps.</h2>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">Useful automation combines the right model, a reliable workflow, the context and tools an agent needs, and a clear way to deliver the result. This programme takes you from prompt foundations to integrated systems you can test, operate and improve.</p>
+        <p className="mt-8 text-sm font-semibold uppercase tracking-wide text-brand-orange">Understand → Automate → Integrate → Deploy</p>
+        <p className="mt-6 max-w-3xl font-heading text-xl font-semibold text-[#0B1F3A] dark:text-foreground">Build systems that do useful work—not isolated AI experiments.</p>
+      </section>
+
+      {/* 3. Definition */}
+      <section className="border-y border-border/60 bg-[#F7F9FC] dark:bg-transparent">
+        <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">What Is AI Automation?</h2>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">AI automation combines models, workflow orchestration, connected tools and data so that repeatable tasks can be handled with less manual intervention. You will learn how to work with:</p>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            {definitionItems.map((item) => (
+              <li key={item} className="flex gap-3 text-sm leading-relaxed">
+                <Check className="mt-0.5 size-4 shrink-0 text-brand-orange" strokeWidth={2.5} />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-10 max-w-3xl font-heading text-lg font-semibold text-[#0B1F3A] dark:text-foreground">The focus is on connecting the pieces into reliable, useful systems.</p>
+        </div>
+      </section>
+
+      {/* 4. Systems flow */}
+      <section className="bg-[#0B1F3A] text-white">
+        <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">Learn How the Entire Automation System Connects.</h2>
+          <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-brand-orange">From prompt to production-ready workflow</p>
+          <p className="mt-4 max-w-2xl text-white/75">Most beginners learn tools separately. Practical automation happens when models, workflows, agents, APIs and delivery channels work together.</p>
+          <ol className="mt-12 space-y-0">
+            {systemFlow.map((layer, index) => (
+              <li key={layer} className="flex gap-4">
+                <div className="flex w-10 flex-col items-center">
+                  <span className="flex size-10 items-center justify-center rounded-full border border-brand-orange/50 bg-brand-orange/15 text-sm font-semibold text-brand-orange">{index + 1}</span>
+                  {index < systemFlow.length - 1 ? <span className="my-1 w-px flex-1 bg-white/20" /> : null}
+                </div>
+                <p className="pb-6 pt-2 font-heading text-lg font-semibold tracking-wide">{layer}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-brand-orange">Learn → Build → Integrate → Test → Deploy</p>
+        </div>
+      </section>
+
+      {/* 5. What you'll build */}
+      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">Build Real AI Automation Systems.</h2>
+        <p className="mt-3 max-w-2xl text-muted-foreground">Each module includes practical work that moves from an individual automation to a connected system.</p>
+        <ul className="mt-10 divide-y divide-border/70 border-y border-border/70">
           {[
-            { icon: Code2, title: "Understand", body: "Learn models, prompting, workflows, agents and retrieval." },
-            { icon: Workflow, title: "Automate", body: "Connect apps, APIs and AI in dependable workflows." },
-            { icon: Layers3, title: "Integrate", body: "Bring business processes and on-chain data into the system." },
-            { icon: Check, title: "Deploy", body: "Test, monitor and package a working capstone service." },
-          ].map((item) => (
-            <Card key={item.title} className="border-border/70 shadow-card">
-              <CardHeader className="pb-2"><item.icon className="size-6 text-brand-orange" /><CardTitle className="pt-2 text-lg">{item.title}</CardTitle></CardHeader>
-              <CardContent className="text-sm leading-relaxed text-muted-foreground">{item.body}</CardContent>
-            </Card>
+            ["Reusable AI prompt templates", "Structured prompts for extracting information, summarising meetings and generating reports."],
+            ["Connected workflow automations", "Multi-step n8n, Zapier and Make workflows that move data between apps and AI models."],
+            ["AI agents and document Q&A", "Agents that use tools and memory, plus RAG systems that answer from your own documents."],
+            ["Business process automations", "Invoice, reporting, lead qualification and customer service workflows."],
+            ["Blockchain intelligence automations", "On-chain data queries, token monitoring, wallet alerts and daily protocol digests."],
+            ["A deployable capstone service", "An integrated AI automation project with live data, alerts, error handling and a service offer."],
+          ].map(([title, body]) => (
+            <li key={title} className="grid gap-2 py-5 sm:grid-cols-[16rem_1fr] sm:gap-8">
+              <p className="font-heading text-lg font-semibold">{title}</p>
+              <p className="text-sm leading-relaxed text-muted-foreground">{body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 6. Stack */}
+      <section className="bg-[#0B1F3A] text-white">
+        <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">Build Your AI Automation Stack.</h2>
+          <p className="mt-3 max-w-2xl text-white/75">Learn the role each layer plays, then connect the layers in practical builds.</p>
+          <div className="mt-9 grid gap-4 sm:grid-cols-2">
+            {stack.map((group) => (
+              <div key={group.title} className="border border-white/15 bg-white/[0.04] p-5">
+                <h3 className="font-heading text-lg font-semibold text-white">{group.title}</h3>
+                <div className="mt-4 flex flex-wrap gap-2">{group.tools.map((tool) => <span key={tool} className="border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-white/80">{tool}</span>)}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Who for */}
+      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">Who This Programme Is For.</h2>
+        <p className="mt-3 max-w-2xl text-muted-foreground">Designed for people who want to move beyond AI experimentation and build useful, connected systems.</p>
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+          {audiences.map((item) => (
+            <li key={item} className="flex gap-3 text-sm leading-relaxed">
+              <Check className="mt-0.5 size-4 shrink-0 text-brand-orange" strokeWidth={2.5} />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 8. Careers */}
+      <section className="border-y border-border/60 bg-[#F7F9FC] dark:bg-transparent">
+        <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">Where Can AI Automation Take You?</h2>
+          <p className="mt-3 max-w-2xl text-muted-foreground">The skills developed in this programme can support work across roles such as:</p>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            {careers.map((role) => (
+              <li key={role} className="flex gap-3 text-sm leading-relaxed">
+                <Check className="mt-0.5 size-4 shrink-0 text-brand-orange" strokeWidth={2.5} />
+                {role}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted-foreground">The exact tools and responsibilities vary by organisation. The programme focuses on transferable automation concepts and practical systems you can demonstrate.</p>
+        </div>
+      </section>
+
+      {/* 9. Outcomes */}
+      <section className="bg-[#0B1F3A] text-white">
+        <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">What You'll Leave With.</h2>
+          <p className="mt-3 max-w-2xl text-white/75">By the end of the programme, you should have practical experience with:</p>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            {outcomes.map((item) => (
+              <li key={item} className="flex gap-3 text-sm leading-relaxed text-white/90">
+                <Check className="mt-0.5 size-4 shrink-0 text-brand-orange" strokeWidth={2.5} />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-10 font-heading text-xl font-semibold">Most importantly: you'll have built working systems.</p>
+        </div>
+      </section>
+
+      {/* 10. Curriculum */}
+      <section id="curriculum" className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-orange">Course curriculum</p>
+        <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl">5 Modules. 30 Practical Sessions.</h2>
+        <p className="mt-3 max-w-3xl text-muted-foreground">Work through the modules at your own pace. Open a module to explore its sessions, learning objectives, tools and practical project. There is no week-by-week schedule.</p>
+        <div className="mt-9 space-y-4">
+          {modules.map((module) => (
+            <Accordion key={module.number} className="border border-border/70 bg-background px-5 shadow-card">
+              <AccordionItem value={module.number} className="border-0">
+                <AccordionTrigger className="py-5 text-left hover:no-underline [&>svg]:text-brand-orange">
+                  <div className="flex min-w-0 items-start gap-4 pr-3">
+                    <span className="flex size-11 shrink-0 items-center justify-center bg-brand-orange/10 font-heading text-sm font-bold text-brand-orange">{module.number}</span>
+                    <div className="min-w-0">
+                      <p className="font-heading text-lg font-semibold leading-snug">{module.title}</p>
+                      <p className="mt-1 text-sm font-normal leading-relaxed text-muted-foreground">{module.summary}</p>
+                      <p className="mt-2 text-xs font-medium text-brand-orange">{module.sessions.length} sessions</p>
+                    </div>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="pb-6">
+                  <div className="mb-5 flex flex-wrap gap-2">{module.tools.map((tool) => <Badge key={tool} variant="outline" className="font-normal">{tool}</Badge>)}</div>
+                  <div className="space-y-3">
+                    {module.sessions.map((session, index) => (
+                      <div key={session.title} className="border border-border/70 bg-muted/20 p-4">
+                        <div className="flex items-start gap-3">
+                          <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center bg-brand-navy/5 text-xs font-semibold text-brand-navy dark:bg-white/10 dark:text-white">S{(Number(module.number) - 1) * 6 + index + 1}</span>
+                          <div className="min-w-0 flex-1">
+                            <h4 className="font-semibold">{session.title}</h4>
+                            <p className="mt-1 text-sm text-muted-foreground">{session.subtitle}</p>
+                            <ul className="mt-3 space-y-2">{session.objectives.map((objective) => <li key={objective} className="flex gap-2 text-sm leading-relaxed text-muted-foreground"><Check className="mt-0.5 size-3.5 shrink-0 text-brand-orange" />{objective}</li>)}</ul>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-5 border border-brand-orange/25 bg-brand-orange/5 p-4">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-brand-orange">Module practical project</p>
+                    <p className="mt-2 text-sm leading-relaxed">{module.project}</p>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           ))}
         </div>
       </section>
 
+      {/* 11. Capstone */}
       <section className="border-y border-border/60 bg-[#F7F9FC] dark:bg-transparent">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-          <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">What you will build</h2>
-          <p className="mt-3 max-w-2xl text-muted-foreground">Each module includes practical work that moves from an individual automation to a connected system.</p>
-          <div className="mt-9 grid gap-4 md:grid-cols-2">
-            {[
-              ["Reusable AI prompt templates", "Structured prompts for extracting information, summarising meetings and generating reports."],
-              ["Connected workflow automations", "Multi-step n8n, Zapier and Make workflows that move data between apps and AI models."],
-              ["AI agents and document Q&A", "Agents that use tools and memory, plus RAG systems that answer from your own documents."],
-              ["Business process automations", "Invoice, reporting, lead qualification and customer service workflows."],
-              ["Blockchain intelligence automations", "On-chain data queries, token monitoring, wallet alerts and daily protocol digests."],
-              ["A deployable capstone service", "An integrated AI automation project with live data, alerts, error handling and a service offer."],
-            ].map(([title, body]) => (
-              <div key={title} className="rounded-xl border border-border/70 bg-background p-5">
-                <h3 className="font-heading text-lg font-semibold">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</p>
-              </div>
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-orange">Final capstone</p>
+          <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl">Build an AI-Powered Blockchain Monitoring System.</h2>
+          <p className="mt-4 max-w-3xl text-muted-foreground">Choose one capstone track and connect live data, automation, AI analysis and delivery into a working system.</p>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {capstoneTracks.map((track) => (
+              <Card key={track.title} className="border-border/70 shadow-card">
+                <CardHeader><CardTitle className="text-lg">{track.title}</CardTitle></CardHeader>
+                <CardContent className="text-sm leading-relaxed text-muted-foreground">{track.body}</CardContent>
+              </Card>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">What you will be able to do</h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2">{outcomes.map((item) => <li key={item} className="flex gap-3 rounded-lg border border-border/70 p-4 text-sm leading-relaxed"><Check className="mt-0.5 size-4 shrink-0 text-brand-orange" strokeWidth={2.5} />{item}</li>)}</ul>
-      </section>
-
-      <section className="bg-[#0B1F3A] text-white">
-        <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-          <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">The connected AI automation stack</h2>
-          <p className="mt-3 max-w-2xl text-white/70">Learn the role each layer plays, then connect the layers in practical builds.</p>
-          <div className="mt-9 grid gap-4 sm:grid-cols-2">
-            {stack.map((group) => (
-              <div key={group.title} className="rounded-xl border border-white/15 bg-white/[0.04] p-5">
-                <h3 className="font-heading text-lg font-semibold text-white">{group.title}</h3>
-                <div className="mt-4 flex flex-wrap gap-2">{group.tools.map((tool) => <span key={tool} className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-white/80">{tool}</span>)}</div>
-              </div>
-            ))}
+          <div className="mt-6 border border-border/70 bg-background p-5">
+            <h3 className="font-heading text-lg font-semibold">Minimum capstone requirements</h3>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {["Live data from at least two sources", "An n8n scheduled or trigger-based workflow with error handling", "An AI layer using structured prompts plus an agent or RAG", "Alerts delivered through Telegram, Slack or email", "At least five days of live run data"].map((item) => (
+                <li key={item} className="flex gap-2 text-sm text-muted-foreground"><Check className="mt-0.5 size-4 shrink-0 text-brand-orange" />{item}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">Who this programme is for</h2>
-        <p className="mt-3 max-w-2xl text-muted-foreground">Designed for people who want to move beyond AI experimentation and build useful, connected systems.</p>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2">{audiences.map((item) => <li key={item} className="flex gap-3 text-sm leading-relaxed"><Check className="mt-0.5 size-4 shrink-0 text-brand-orange" strokeWidth={2.5} />{item}</li>)}</ul>
+      {/* 12. FAQ */}
+      <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
+        <h2 className="text-center font-heading text-3xl font-bold tracking-tight sm:text-4xl">Frequently Asked Questions</h2>
+        <Accordion className="mt-10">
+          {faqs.map((faq) => (
+            <AccordionItem key={faq.question} value={faq.question} className="border-0">
+              <AccordionTrigger className="my-1 rounded-none bg-muted px-4 py-4 text-left text-base font-medium hover:no-underline">{faq.question}</AccordionTrigger>
+              <AccordionContent className="px-4 pb-4 pt-2 text-base leading-relaxed text-muted-foreground"><p>{faq.answer}</p></AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
       </section>
 
-      <section className="border-y border-border/60 bg-[#F7F9FC] dark:bg-transparent" id="curriculum">
-        <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-orange">Course curriculum</p>
-          <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl">5 Modules. 30 Practical Sessions.</h2>
-          <p className="mt-3 max-w-3xl text-muted-foreground">Work through the modules at your own pace. Open a module to explore its sessions, learning objectives, tools and practical project. There is no week-by-week schedule.</p>
-          <div className="mt-9 space-y-4">
-            {modules.map((module) => (
-              <Accordion key={module.number} className="rounded-xl border border-border/70 bg-background px-5 shadow-card">
-                <AccordionItem value={module.number} className="border-0">
-                  <AccordionTrigger className="py-5 text-left hover:no-underline [&>svg]:text-brand-orange">
-                    <div className="flex min-w-0 items-start gap-4 pr-3">
-                      <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-orange/10 font-heading text-sm font-bold text-brand-orange">{module.number}</span>
-                      <div className="min-w-0">
-                        <p className="font-heading text-lg font-semibold leading-snug">{module.title}</p>
-                        <p className="mt-1 text-sm font-normal leading-relaxed text-muted-foreground">{module.summary}</p>
-                        <p className="mt-2 text-xs font-medium text-brand-orange">{module.sessions.length} sessions</p>
-                      </div>
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-6">
-                    <div className="mb-5 flex flex-wrap gap-2">{module.tools.map((tool) => <Badge key={tool} variant="outline" className="font-normal">{tool}</Badge>)}</div>
-                    <div className="space-y-3">
-                      {module.sessions.map((session, index) => (
-                        <div key={session.title} className="rounded-lg border border-border/70 bg-muted/20 p-4">
-                          <div className="flex items-start gap-3">
-                            <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md bg-brand-navy/5 text-xs font-semibold text-brand-navy dark:bg-white/10 dark:text-white">S{(Number(module.number) - 1) * 6 + index + 1}</span>
-                            <div className="min-w-0 flex-1">
-                              <h4 className="font-semibold">{session.title}</h4>
-                              <p className="mt-1 text-sm text-muted-foreground">{session.subtitle}</p>
-                              <ul className="mt-3 space-y-2">{session.objectives.map((objective) => <li key={objective} className="flex gap-2 text-sm leading-relaxed text-muted-foreground"><Check className="mt-0.5 size-3.5 shrink-0 text-brand-orange" />{objective}</li>)}</ul>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="mt-5 rounded-lg border border-brand-orange/25 bg-brand-orange/5 p-4">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-brand-orange">Module practical project</p>
-                      <p className="mt-2 text-sm leading-relaxed">{module.project}</p>
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-orange">Final capstone</p>
-        <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl">Build an AI-powered blockchain monitoring system.</h2>
-        <p className="mt-4 max-w-3xl text-muted-foreground">Choose one capstone track and connect live data, automation, AI analysis and delivery into a working system.</p>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">{capstoneTracks.map((track) => <Card key={track.title} className="border-border/70 shadow-card"><CardHeader><CardTitle className="text-lg">{track.title}</CardTitle></CardHeader><CardContent className="text-sm leading-relaxed text-muted-foreground">{track.body}</CardContent></Card>)}</div>
-        <div className="mt-6 rounded-xl border border-border/70 bg-[#F7F9FC] p-5 dark:bg-white/[0.03]">
-          <h3 className="font-heading text-lg font-semibold">Minimum capstone requirements</h3>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">{["Live data from at least two sources","An n8n scheduled or trigger-based workflow with error handling","An AI layer using structured prompts plus an agent or RAG","Alerts delivered through Telegram, Slack or email","At least five days of live run data"].map((item) => <li key={item} className="flex gap-2 text-sm text-muted-foreground"><Check className="mt-0.5 size-4 shrink-0 text-brand-orange" />{item}</li>)}</ul>
-        </div>
-      </section>
-
-      <section className="bg-[#0B1F3A] text-white">
-        <div className="mx-auto max-w-5xl px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-orange">Your next build starts here</p>
-          <h2 className="mx-auto mt-3 max-w-3xl font-heading text-3xl font-bold tracking-tight sm:text-4xl">Learn the tools. Connect the systems. Build something useful.</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-white/70">Explore all five modules and work through the projects at your own pace.</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <ButtonLink href="#curriculum" size="lg" className="bg-brand-orange px-7 text-white hover:bg-brand-orange/90">Explore the Curriculum <ArrowRight className="ml-2 size-4" /></ButtonLink>
-            <ButtonLink href="/courses" size="lg" variant="outline" className="border-white/30 bg-transparent text-white hover:bg-white/10">Browse Courses</ButtonLink>
-          </div>
+      {/* Final CTA */}
+      <section className="px-4 py-20 text-center sm:py-24">
+        <p className="text-sm font-semibold uppercase tracking-wide text-brand-orange">Your next build starts here</p>
+        <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl">Learn the tools. Connect the systems. Build something useful.</h2>
+        <p className="mx-auto mt-4 max-w-xl text-muted-foreground">Explore all five modules and work through the projects at your own pace.</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <ButtonLink href="#curriculum" size="lg" className="h-12 bg-brand-orange px-8 text-base text-white hover:bg-brand-orange/90">Explore the Curriculum <ArrowRight className="ml-2 size-4" /></ButtonLink>
+          <ButtonLink href="/courses" size="lg" variant="outline" className="h-12 px-8">Browse Courses</ButtonLink>
         </div>
       </section>
     </main>
   );
+}
 }
