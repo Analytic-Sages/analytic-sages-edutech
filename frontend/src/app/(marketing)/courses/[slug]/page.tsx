@@ -42,7 +42,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: "AI Automation Programme | Analytic Sages",
       description: "Build intelligent workflows, AI agents, business automations and blockchain monitoring systems through a practical self-paced programme.",
       path: "/courses/ai-automation",
-      image: "/ai-automation-hero.webp",
     });
   }
   const engineering = getEngineeringProgramPage(slug);
@@ -76,7 +75,7 @@ export default async function CourseDetailsPage({ params }: Props) {
     const description = "Build intelligent workflows, AI agents, business automations and blockchain monitoring systems through a practical self-paced programme.";
     return (
       <>
-        <JsonLd data={educationalProgramJsonLd({ name: "AI Automation Programme", description, path: "/courses/ai-automation", image: "/ai-automation-hero.webp", educationalProgramMode: "Self-paced learning" })} />
+        <JsonLd data={educationalProgramJsonLd({ name: "AI Automation Programme", description, path: "/courses/ai-automation", educationalProgramMode: "Self-paced learning" })} />
         <JsonLd data={courseJsonLd({ name: "AI Automation Programme", description, path: "/courses/ai-automation", image: "/ai-automation-hero.webp" })} />
         <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Self-Paced Courses", path: "/courses" }, { name: "AI Automation Programme", path: "/courses/ai-automation" }])} />
         <AiAutomationCourseLanding />
