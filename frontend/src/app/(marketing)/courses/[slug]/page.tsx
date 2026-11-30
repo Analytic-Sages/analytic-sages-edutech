@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { CheckCircle, Clock, Star, Users } from "lucide-react";
 import { BlockchainDataEngineeringLanding } from "@/components/marketing/blockchain-data-engineering-landing";
+import { AiAutomationCourseLanding } from "@/components/marketing/ai-automation-course-landing";
 import { SelfPacedCourseLanding } from "@/components/course/self-paced-course-landing";
 import { CourseEnrollCta } from "@/components/course/course-enroll-cta";
 import { PageHeader } from "@/components/layout/page-header";
@@ -36,6 +37,14 @@ async function loadSelfPaced(slug: string): Promise<SelfPacedCoursePublic | null
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === "ai-automation") {
+    return pageMetadata({
+      title: "AI Automation Programme | Analytic Sages",
+      description: "Build intelligent workflows, AI agents, business automations and blockchain monitoring systems through a practical self-paced programme.",
+      path: "/courses/ai-automation",
+      image: "/ai-automation-hero.webp",
+    });
+  }
   const engineering = getEngineeringProgramPage(slug);
   if (engineering) {
     return pageMetadata({
@@ -63,6 +72,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CourseDetailsPage({ params }: Props) {
   const { slug } = await params;
+  if (slug === "ai-automation") {
+    const description = "Build intelligent workflows, AI agents, business automations and blockchain monitoring systems through a practical self-paced programme.";
+    return (
+      <>
+        <JsonLd data={educationalProgramJsonLd({ name: "AI Automation Programme", description, path: "/courses/ai-automation", image: "/ai-automation-hero.webp", educationalProgramMode: "Self-paced learning" })} />
+        <JsonLd data={courseJsonLd({ name: "AI Automation Programme", description, path: "/courses/ai-automation", image: "/ai-automation-hero.webp" })} />
+        <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Self-Paced Courses", path: "/courses" }, { name: "AI Automation Programme", path: "/courses/ai-automation" }])} />
+        <AiAutomationCourseLanding />
+      </>
+    );
+  }
   const engineering = getEngineeringProgramPage(slug);
   if (engineering) {
     return (
