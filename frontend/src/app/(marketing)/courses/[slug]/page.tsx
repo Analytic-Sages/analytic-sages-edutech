@@ -76,7 +76,7 @@ export default async function CourseDetailsPage({ params }: Props) {
     return (
       <>
         <JsonLd data={educationalProgramJsonLd({ name: "AI Automation Programme", description, path: "/courses/ai-automation", educationalProgramMode: "Self-paced learning" })} />
-        <JsonLd data={courseJsonLd({ name: "AI Automation Programme", description, path: "/courses/ai-automation", image: "/ai-automation-hero.webp" })} />
+        <JsonLd data={courseJsonLd({ name: "AI Automation Programme", description, path: "/courses/ai-automation" })} />
         <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Self-Paced Courses", path: "/courses" }, { name: "AI Automation Programme", path: "/courses/ai-automation" }])} />
         <AiAutomationCourseLanding />
       </>
