@@ -527,7 +527,7 @@ export const courses: Course[] = [
       "Learn to design AI-powered workflows that connect tools, automate repetitive tasks, and turn ideas into reliable systems.",
     longDescription:
       "Explore practical AI automation: map workflows, connect apps and APIs, use AI models inside automated processes, and build reliable human-in-the-loop systems. The full curriculum and enrollment details will be announced soon.",
-    thumbnail: "/ai-automation-course.svg",
+    thumbnail: "/AI%20Automation.png",
     category: "AI",
     difficulty: "Beginner",
     duration: "Coming soon",
