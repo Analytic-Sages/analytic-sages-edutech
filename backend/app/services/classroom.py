@@ -214,6 +214,38 @@ class ClassroomService:
             )
         return cards
 
+    def get_public_waitlist_cohort(self, slug: str) -> PublicCohortCard:
+        """Resolve a waitlist cohort, including draft cohorts not shown in the live catalog."""
+        cohort = self.db.scalar(
+            select(Cohort)
+            .where(Cohort.slug == slug)
+            .options(joinedload(Cohort.course), joinedload(Cohort.sessions))
+        )
+        if not cohort or not WaitlistService(self.db).is_waitlist_open(cohort):
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Waitlist not found")
+
+        sessions = [s for s in (cohort.sessions or []) if s.status != LiveSessionStatus.CANCELLED]
+        instructors = InstructorService(self.db)
+        return PublicCohortCard(
+            id=cohort.id,
+            name=cohort.name,
+            slug=cohort.slug,
+            description=cohort.description or "",
+            status=cohort.status.value,  # type: ignore[arg-type]
+            registration_deadline=cohort.registration_deadline,
+            starts_at=cohort.starts_at,
+            ends_at=cohort.ends_at,
+            price=cohort.price,
+            currency=cohort.currency,
+            course_title=cohort.course.title if cohort.course else None,
+            course_slug=cohort.course.slug if cohort.course else None,
+            next_session_title=None,
+            next_session_starts_at=None,
+            next_session_phase=None,
+            sessions_count=len(sessions),
+            instructors=instructors.list_for_cohort(cohort),
+            waitlist_open=True,
+        )
     def _preset_for(self, member: CohortMember | None, user: User) -> str:
         if member and member.role in {CohortMemberRole.INSTRUCTOR, CohortMemberRole.TA}:
             return self.settings.realtimekit_host_preset
