@@ -4,7 +4,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
-ArticleStatusValue = Literal["draft", "pending_review", "published", "archived"]
+ArticleStatusValue = Literal["draft", "pending_review", "scheduled", "published", "archived"]
 ChartType = Literal["line", "bar", "pie", "scatter"]
 
 
@@ -72,6 +72,10 @@ class ArticleWrite(BaseModel):
     featured: bool | None = None
 
 
+class ArticleScheduleWrite(BaseModel):
+    scheduled_at: datetime
+
+
 class ArticleStudio(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -91,6 +95,7 @@ class ArticleStudio(BaseModel):
     og_image_url: str | None
     read_time_minutes: int
     published_at: datetime | None
+    scheduled_at: datetime | None = None
     created_at: datetime
     updated_at: datetime
     author: AuthorPublic
@@ -109,6 +114,7 @@ class ArticleStudioRow(BaseModel):
     content_type: str
     updated_at: datetime
     published_at: datetime | None = None
+    scheduled_at: datetime | None = None
     author_name: str
 
 
