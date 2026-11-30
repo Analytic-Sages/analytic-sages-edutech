@@ -518,6 +518,41 @@ export const courses: Course[] = [
       { id: "l2", title: "Building Your First Backtest", duration: "30 min" },
       { id: "l3", title: "Risk Metrics That Matter", duration: "24 min" },
     ]),
+  },,
+
+  {
+    id: "6",
+    slug: "ai-automation",
+    title: "AI Automation",
+    description:
+      "Learn to design AI-powered workflows that connect tools, automate repetitive tasks, and turn ideas into reliable systems.",
+    longDescription:
+      "Explore practical AI automation: map workflows, connect apps and APIs, use AI models inside automated processes, and build reliable human-in-the-loop systems. The full curriculum and enrollment details will be announced soon.",
+    thumbnail: "/ai-automation-course.svg",
+    category: "AI",
+    difficulty: "Beginner",
+    duration: "Coming soon",
+    lessonsCount: 0,
+    price: 0,
+    currency: "USD",
+    comingSoon: true,
+    instructor: {
+      name: "Analytic Sages",
+      title: "Instructor",
+      avatar: "AS",
+    },
+    rating: 0,
+    studentsCount: 0,
+    skills: ["AI workflows", "No-code automation", "API integrations", "Workflow design"],
+    requirements: ["Basic computer literacy", "Curiosity about AI and automation"],
+    roleDescription:
+      "Design and build AI-powered workflows that connect applications, automate repetitive work, and improve how teams operate.",
+    careerOutcomes: ["AI Automation Specialist", "Workflow Automation Builder", "AI Operations Associate"],
+    modules: starterModules("AI Automation Foundations", [
+      { id: "ai-auto-l1", title: "Course introduction and workflow thinking", duration: "Coming soon" },
+      { id: "ai-auto-l2", title: "Mapping tasks for intelligent automation", duration: "Coming soon" },
+      { id: "ai-auto-l3", title: "Connecting tools, APIs, and AI models", duration: "Coming soon" },
+    ]),
   },
 ];
 
