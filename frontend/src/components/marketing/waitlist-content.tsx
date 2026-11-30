@@ -44,7 +44,6 @@ function displayName(user: AuthUser | null): string {
 type FieldDraft = {
   phone: string;
   phoneCountry: Country | undefined;
-  discord: string;
   telegram: string;
   residence: string;
 };
@@ -59,7 +58,6 @@ export function WaitlistContent({ slug }: { slug: string }) {
   const [draft, setDraft] = useState<FieldDraft>({
     phone: "",
     phoneCountry: "NG",
-    discord: "",
     telegram: "",
     residence: "",
   });
@@ -87,7 +85,6 @@ export function WaitlistContent({ slug }: { slug: string }) {
             ...prev,
             phone: me.phone_number || "",
             phoneCountry: (me.phone_country_code as Country | null) || "NG",
-            discord: me.discord_username || "",
             telegram: me.telegram_username || "",
             residence: me.country_of_residence || "",
           }));
@@ -126,13 +123,6 @@ export function WaitlistContent({ slug }: { slug: string }) {
         }
         payload.phone_number = draft.phone;
         payload.phone_country_code = draft.phoneCountry || "NG";
-      }
-      if (missing.includes("discord_username")) {
-        if (!draft.discord.trim()) {
-          setFieldError("Discord username is required.");
-          return;
-        }
-        payload.discord_username = draft.discord.trim();
       }
       if (missing.includes("telegram_username")) {
         if (!draft.telegram.trim()) {
@@ -187,7 +177,6 @@ export function WaitlistContent({ slug }: { slug: string }) {
   const missing = status?.missing_fields ?? [];
   const missingLabels = missing.map((field) => {
     if (field === "phone_number") return "phone / WhatsApp number";
-    if (field === "discord_username") return "Discord username";
     if (field === "telegram_username") return "Telegram username";
     return field;
   });
@@ -281,6 +270,10 @@ export function WaitlistContent({ slug }: { slug: string }) {
 
             {missing.length > 0 && (
               <div className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="waitlist-email">Email</Label>
+                  <Input id="waitlist-email" type="email" value={user?.email || ""} readOnly disabled />
+                </div>
                 {missing.includes("phone_number") && (
                   <PhoneField
                     value={draft.phone}
@@ -289,17 +282,6 @@ export function WaitlistContent({ slug }: { slug: string }) {
                       setDraft((prev) => ({ ...prev, phone, phoneCountry: country }))
                     }
                   />
-                )}
-                {missing.includes("discord_username") && (
-                  <div className="space-y-2">
-                    <Label htmlFor="waitlist-discord">Discord username</Label>
-                    <Input
-                      id="waitlist-discord"
-                      value={draft.discord}
-                      onChange={(e) => setDraft((prev) => ({ ...prev, discord: e.target.value }))}
-                      placeholder="name#0000"
-                    />
-                  </div>
                 )}
                 {missing.includes("telegram_username") && (
                   <div className="space-y-2">
