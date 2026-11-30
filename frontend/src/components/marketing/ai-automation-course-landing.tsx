@@ -203,8 +203,8 @@ export function AiAutomationCourseLanding() {
             <p className="mt-4 text-xs text-white/55">Learn at your own pace. No weekly schedule or cohort timetable.</p>
           </div>
           <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
-            <div className="relative aspect-[16/10] overflow-hidden border border-white/10 shadow-float">
-              <Image src="/ai-automation-course-card.webp" alt="AI Automation Programme — AI Hub with Connected Categories" fill className="object-cover" priority sizes="(max-width: 1024px) 100vw, 45vw" />
+            <div className="relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-white shadow-float">
+              <Image src="/ai-automation-course-card.webp" alt="Analytic Sages AI Automation — AI hub connected to AI models, workflow automation, agents and RAG, business messaging, and blockchain data infrastructure" fill className="object-contain" priority sizes="(max-width: 1024px) 100vw, 45vw" />
             </div>
           </div>
         </div>
