@@ -97,6 +97,7 @@ export function InsightComposer({ article, workspace }: Props) {
   const [scheduledAt, setScheduledAt] = useState(
     article.scheduled_at ? toLocalDateTimeInput(new Date(article.scheduled_at)) : ""
   );
+  const [scheduleMin] = useState(() => toLocalDateTimeInput(new Date(Date.now() + 60_000)));
   const autosaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const skipNextSnapshot = useRef(true);
 
@@ -416,12 +417,12 @@ export function InsightComposer({ article, workspace }: Props) {
                   id="scheduled-at"
                   type="datetime-local"
                   value={scheduledAt}
-                  min={toLocalDateTimeInput(new Date(Date.now() + 60_000))}
+                  min={scheduleMin}
                   onChange={(event) => setScheduledAt(event.target.value)}
                   disabled={saving}
                 />
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Uses your browser's local timezone. The article will publish automatically at this time.
+                  Uses your browser&apos;s local timezone. The article will publish automatically at this time.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
