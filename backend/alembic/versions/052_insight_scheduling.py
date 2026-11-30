@@ -1,7 +1,7 @@
 """Add scheduled publishing to Insights articles.
 
 Revision ID: 052_insight_scheduling
-Revises: 051_sql_excel_nov_dates
+Revises: 039_ai_automation_waitlist
 Create Date: 2026-11-30
 """
 
@@ -11,7 +11,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision: str = "052_insight_scheduling"
-down_revision: Union[str, None] = "051_sql_excel_nov_dates"
+down_revision: Union[str, None] = "039_ai_automation_waitlist"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
