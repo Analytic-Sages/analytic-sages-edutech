@@ -37,7 +37,8 @@ export function CourseCard({ course, variant = "catalog", className }: CourseCar
       ? course.roleDescription
       : course.description;
   const careerOutcomes = course.careerOutcomes ?? [];
-  const priceLabel = catalogFooterPriceLabel(course);
+  const displayPrice = course.slug === "ai-automation" ? 100 : course.price;
+  const priceLabel = catalogFooterPriceLabel({ ...course, price: displayPrice });
   const browseCta = catalogBrowseCta(course);
   const ctaLabel = variant === "enrolled" ? enrolledCta : browseCta;
 
@@ -85,7 +86,7 @@ export function CourseCard({ course, variant = "catalog", className }: CourseCar
         </div>
 
         <CatalogOfferBadges
-          price={course.price}
+          price={displayPrice}
           currency={course.currency}
           isFree={course.isFree}
           comingSoon={course.comingSoon}
