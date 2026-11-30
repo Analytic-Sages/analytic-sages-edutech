@@ -22,7 +22,7 @@ import {
   getMe,
   getMyWaitlistStatus,
   joinWaitlist,
-  listPublicCohorts,
+  getPublicWaitlistCohort,
   updateMyProfile,
   type AuthUser,
   type PublicCohortCard,
@@ -76,8 +76,7 @@ export function WaitlistContent({ slug }: { slug: string }) {
       setLoading(true);
       setError(null);
       try {
-        const cohorts = await listPublicCohorts().catch(() => [] as PublicCohortCard[]);
-        const match = cohorts.find((item) => item.slug === cohortSlug) ?? null;
+        const match = await getPublicWaitlistCohort(cohortSlug).catch(() => null);
         if (!cancelled) setCohort(match);
 
         if (getAccessToken()) {
@@ -193,12 +192,17 @@ export function WaitlistContent({ slug }: { slug: string }) {
     return field;
   });
   const isOpen = cohort?.waitlist_open ?? status?.is_open ?? true;
+  const isAiAutomation = slug === "ai-automation";
+  const programmeName = isAiAutomation ? "AI Automation" : "Blockchain Data Engineering";
+  const programmeHref = isAiAutomation ? "/courses/ai-automation" : `/programs/${slug}`;
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
       <PageHeader
-        title="Join the Blockchain Data Engineering waitlist"
-        description="Be first to know when the next cohort opens."
+        title={`Join the ${programmeName} waitlist`}
+        description={isAiAutomation
+          ? "Be among the first to hear when the self-paced AI Automation programme launches."
+          : "Be first to know when the next cohort opens."}
       />
 
       {!isOpen && (
@@ -247,11 +251,11 @@ export function WaitlistContent({ slug }: { slug: string }) {
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">
-              Thanks, {displayName(user)}. We have your details and will email you as soon as the
-              next cohort opens.
+              Thanks, {displayName(user)}. Your interest in {programmeName} has been recorded. We will email you when
+              {isAiAutomation ? "the programme launches" : "the next cohort opens"}.
             </p>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink href={`/programs/${slug}`} variant="outline">
+              <ButtonLink href={programmeHref} variant="outline">
                 Back to the programme
               </ButtonLink>
               <ButtonLink href="/dashboard" variant="outline">

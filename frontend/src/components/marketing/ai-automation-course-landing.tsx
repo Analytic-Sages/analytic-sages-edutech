@@ -197,8 +197,9 @@ export function AiAutomationCourseLanding() {
             <p className="mt-5 text-sm font-medium tracking-wide text-brand-orange">5 Modules · 30 Sessions · Self-Paced Learning</p>
             <p className="mt-2 text-sm text-white/65">Learn · Build · Integrate · Deploy</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="#curriculum" size="lg" className="h-12 bg-brand-orange px-8 text-base text-white hover:bg-brand-orange/90">Explore the Curriculum <ArrowRight className="ml-2 size-4" /></ButtonLink>
-              <ButtonLink href="/courses" size="lg" variant="outline" className="h-12 border-white/30 bg-transparent px-8 text-base text-white hover:bg-white/10">Browse Courses</ButtonLink>
+              <ButtonLink href="/waitlist/ai-automation" size="lg" className="h-12 bg-brand-orange px-8 text-base text-white hover:bg-brand-orange/90">Join the Waitlist <ArrowRight className="ml-2 size-4" /></ButtonLink>
+              <ButtonLink href="#curriculum" size="lg" variant="outline" className="h-12 border-white/30 bg-transparent px-8 text-base text-white hover:bg-white/10">Explore the Curriculum</ButtonLink>
+              <ButtonLink href="/courses" size="lg" variant="ghost" className="h-12 px-4 text-white hover:bg-white/10 hover:text-white">Browse Courses</ButtonLink>
             </div>
             <p className="mt-4 text-xs text-white/55">Learn at your own pace. No weekly schedule or cohort timetable.</p>
           </div>
@@ -431,8 +432,8 @@ export function AiAutomationCourseLanding() {
         <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl">Learn the tools. Connect the systems. Build something useful.</h2>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground">Explore all five modules and work through the projects at your own pace.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <ButtonLink href="#curriculum" size="lg" className="h-12 bg-brand-orange px-8 text-base text-white hover:bg-brand-orange/90">Explore the Curriculum <ArrowRight className="ml-2 size-4" /></ButtonLink>
-          <ButtonLink href="/courses" size="lg" variant="outline" className="h-12 px-8">Browse Courses</ButtonLink>
+          <ButtonLink href="/waitlist/ai-automation" size="lg" className="h-12 bg-brand-orange px-8 text-base text-white hover:bg-brand-orange/90">Join the Waitlist <ArrowRight className="ml-2 size-4" /></ButtonLink>
+          <ButtonLink href="#curriculum" size="lg" variant="outline" className="h-12 px-8">Explore the Curriculum</ButtonLink>
         </div>
       </section>
     </main>

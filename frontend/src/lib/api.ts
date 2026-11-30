@@ -1841,6 +1841,13 @@ export function listPublicCohorts() {
   return apiFetch<PublicCohortCard[]>("/api/v1/classroom/public/cohorts", { auth: false });
 }
 
+export function getPublicWaitlistCohort(slug: string) {
+  return apiFetch<PublicCohortCard>(
+    `/api/v1/classroom/public/cohorts/${encodeURIComponent(slug)}/waitlist`,
+    { auth: false },
+  );
+}
+
 export function listClassroomSessions() {
   return apiFetch<LiveSessionPublic[]>("/api/v1/classroom/sessions");
 }
