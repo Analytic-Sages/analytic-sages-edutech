@@ -20,6 +20,7 @@ from app.schemas.articles import (
     ArticleStudio,
     ArticleStudioRow,
     ArticleWrite,
+    ArticleScheduleWrite,
     AuthorOption,
     SubscribeRequest,
     UploadResponse,
@@ -155,6 +156,25 @@ def publish_article(
     insights: InsightService = Depends(get_insight_service),
 ) -> ArticleStudio:
     return insights.publish(current_user, article_id)
+
+
+@router.post("/studio/articles/{article_id}/schedule", response_model=ArticleStudio)
+def schedule_article(
+    article_id: UUID,
+    payload: ArticleScheduleWrite,
+    current_user: User = Depends(require_publisher),
+    insights: InsightService = Depends(get_insight_service),
+) -> ArticleStudio:
+    return insights.schedule(current_user, article_id, payload.scheduled_at)
+
+
+@router.post("/studio/articles/{article_id}/cancel-schedule", response_model=ArticleStudio)
+def cancel_scheduled_article(
+    article_id: UUID,
+    current_user: User = Depends(require_publisher),
+    insights: InsightService = Depends(get_insight_service),
+) -> ArticleStudio:
+    return insights.cancel_schedule(current_user, article_id)
 
 
 @router.post("/studio/articles/{article_id}/unpublish", response_model=ArticleStudio)
