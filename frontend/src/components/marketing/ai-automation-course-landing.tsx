@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowRight, BrainCircuit, Bot, Boxes, Check, Code2, Layers3, MessageCircle, Workflow } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Check, Code2, Layers3, Workflow } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -124,49 +125,57 @@ const capstoneTracks = [
 export function AiAutomationCourseLanding() {
   return (
     <main className="bg-background pb-24 text-foreground md:pb-0">
-      <section className="relative isolate overflow-hidden border-b border-[#0B1F3A]/10">
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0B1F3A] via-[#122A4A] to-[#0B1F3A]" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(245,130,32,0.2),transparent_45%)]" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-20">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-orange">Analytic Sages · Self-Paced Programme</p>
-            <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">AI Automation Programme</h1>
-            <h2 className="mt-5 font-heading text-2xl font-semibold tracking-tight text-white/95 sm:text-3xl">Build intelligent workflows. Deploy real systems.</h2>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">Learn how AI models, workflow tools, agents and real-world data work together. Build automations, deploy intelligent systems and develop a capstone you can package as a service.</p>
-            <div className="mt-7 flex flex-wrap gap-2">
-              <Badge className="border border-white/20 bg-white/10 text-white hover:bg-white/10">5 Modules</Badge>
-              <Badge className="border border-white/20 bg-white/10 text-white hover:bg-white/10">30 Sessions</Badge>
-              <Badge className="border border-white/20 bg-white/10 text-white hover:bg-white/10">Self-Paced</Badge>
+      <section className="bg-white px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+          <div className="relative aspect-video overflow-hidden bg-slate-50">
+            <Image
+              src="/ai-automation-course-card.webp"
+              alt="Analytic Sages AI Automation programme"
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 896px"
+              className="object-cover"
+            />
+            <div className="absolute left-4 top-4">
+              <Badge className="border-0 bg-[#101A8A] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white hover:bg-[#101A8A]">
+                Paid · Coming Soon
+              </Badge>
             </div>
-            <p className="mt-5 text-sm font-medium tracking-wide text-brand-orange">Learn · Build · Integrate · Deploy</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="#curriculum" size="lg" className="h-12 bg-brand-orange px-7 text-base text-white hover:bg-brand-orange/90">Explore the Curriculum <ArrowRight className="ml-2 size-4" /></ButtonLink>
-              <ButtonLink href="/courses" size="lg" variant="outline" className="h-12 border-white/30 bg-transparent px-7 text-base text-white hover:bg-white/10">Browse Courses</ButtonLink>
-            </div>
-            <p className="mt-4 text-xs text-white/55">Learn at your own pace. No weekly schedule or cohort timetable.</p>
           </div>
-          <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
-            <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white p-5 shadow-float sm:p-8">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,130,32,0.10),transparent_58%)]" />
-              <div className="relative grid w-full grid-cols-[1fr_1.1fr_1fr] items-center gap-2 sm:gap-4">
-                <div className="grid gap-3">
-                  <div className="rounded-xl border border-slate-200 bg-white p-3 text-center text-[#101A8A] shadow-lg"><BrainCircuit className="mx-auto size-7 text-brand-orange" /><p className="mt-2 text-[10px] font-bold sm:text-xs">AI Models</p></div>
-                  <div className="rounded-xl border border-slate-200 bg-white p-3 text-center text-[#101A8A] shadow-lg"><MessageCircle className="mx-auto size-7 text-brand-orange" /><p className="mt-2 text-[10px] font-bold sm:text-xs">Messaging</p></div>
-                </div>
-                <div className="relative flex aspect-square items-center justify-center rounded-[2rem] border border-slate-200 bg-white shadow-[0_20px_45px_rgba(16,26,138,0.16)]">
-                  <div className="absolute inset-x-3 bottom-[-10px] h-5 rounded-b-[1.5rem] bg-brand-orange shadow-md" />
-                  <div className="relative flex size-[78%] items-center justify-center rounded-[1.5rem] border border-orange-200 bg-gradient-to-br from-white to-orange-50">
-                    <span className="font-heading text-5xl font-black italic tracking-tighter text-brand-orange sm:text-7xl">AI</span>
-                  </div>
-                </div>
-                <div className="grid gap-3">
-                  <div className="rounded-xl border border-slate-200 bg-white p-3 text-center text-[#101A8A] shadow-lg"><Workflow className="mx-auto size-7 text-brand-orange" /><p className="mt-2 text-[10px] font-bold sm:text-xs">Workflows</p></div>
-                  <div className="rounded-xl border border-slate-200 bg-white p-3 text-center text-[#101A8A] shadow-lg"><Bot className="mx-auto size-7 text-brand-orange" /><p className="mt-2 text-[10px] font-bold sm:text-xs">Agents & RAG</p></div>
-                  <div className="rounded-xl border border-slate-200 bg-white p-3 text-center text-[#101A8A] shadow-lg"><Boxes className="mx-auto size-7 text-brand-orange" /><p className="mt-2 text-[10px] font-bold sm:text-xs">Blockchain Data</p></div>
-                </div>
-              </div>
+          <div className="p-6 sm:p-8">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <Badge className="border-0 bg-emerald-50 text-emerald-700 hover:bg-emerald-50">Beginner</Badge>
+              <span className="text-slate-400">·</span>
+              <span className="text-slate-600">Self-paced programme</span>
             </div>
-            <p className="mt-3 text-center text-xs text-white/55">One connected system: models, workflows, agents, messaging and data.</p>
+            <h1 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#101A8A] sm:text-4xl">
+              AI Automation Programme
+            </h1>
+            <h2 className="mt-3 text-lg font-semibold text-slate-800 sm:text-xl">
+              Build intelligent workflows. Deploy real systems.
+            </h2>
+            <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              Learn how AI models, workflow tools, agents and real-world data work together. Build automations, deploy intelligent systems and develop a capstone you can package as a service.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {["AI workflows", "No-code automation", "API integrations", "AI agents", "Blockchain data"].map((tag) => (
+                <span key={tag} className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700">{tag}</span>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-col gap-4 border-t border-slate-200 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <div>
+              <p className="font-heading text-lg font-bold text-[#101A8A]">Launching soon</p>
+              <p className="mt-1 text-sm text-slate-500">5 Modules · 30 Sessions · Self-Paced</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <ButtonLink href="#curriculum" className="bg-[#101A8A] text-white hover:bg-[#101A8A]/90">
+                View Curriculum <ArrowRight className="ml-2 size-4" />
+              </ButtonLink>
+              <ButtonLink href="/courses" variant="outline" className="border-slate-200 text-slate-800 hover:bg-slate-50">
+                Browse Courses
+              </ButtonLink>
+            </div>
           </div>
         </div>
       </section>
@@ -193,7 +202,7 @@ export function AiAutomationCourseLanding() {
       <section className="border-y border-border/60 bg-[#F7F9FC] dark:bg-transparent">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">What you will build</h2>
-          <p className="mt-3 max-w-2xl text-muted-foreground">Each module includes practical work that moves from an individual automation to a connected system.</p>
+          <p className="mt-3 max-w-2xl text-slate-600">Each module includes practical work that moves from an individual automation to a connected system.</p>
           <div className="mt-9 grid gap-4 md:grid-cols-2">
             {[
               ["Reusable AI prompt templates", "Structured prompts for extracting information, summarising meetings and generating reports."],
@@ -217,15 +226,15 @@ export function AiAutomationCourseLanding() {
         <ul className="mt-8 grid gap-4 sm:grid-cols-2">{outcomes.map((item) => <li key={item} className="flex gap-3 rounded-lg border border-border/70 p-4 text-sm leading-relaxed"><Check className="mt-0.5 size-4 shrink-0 text-brand-orange" strokeWidth={2.5} />{item}</li>)}</ul>
       </section>
 
-      <section className="bg-[#0B1F3A] text-white">
+      <section className="border-y border-slate-200 bg-slate-50">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">The connected AI automation stack</h2>
           <p className="mt-3 max-w-2xl text-white/70">Learn the role each layer plays, then connect the layers in practical builds.</p>
           <div className="mt-9 grid gap-4 sm:grid-cols-2">
             {stack.map((group) => (
-              <div key={group.title} className="rounded-xl border border-white/15 bg-white/[0.04] p-5">
-                <h3 className="font-heading text-lg font-semibold text-white">{group.title}</h3>
-                <div className="mt-4 flex flex-wrap gap-2">{group.tools.map((tool) => <span key={tool} className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-white/80">{tool}</span>)}</div>
+              <div key={group.title} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                <h3 className="font-heading text-lg font-semibold text-[#101A8A]">{group.title}</h3>
+                <div className="mt-4 flex flex-wrap gap-2">{group.tools.map((tool) => <span key={tool} className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700">{tool}</span>)}</div>
               </div>
             ))}
           </div>
@@ -296,14 +305,14 @@ export function AiAutomationCourseLanding() {
         </div>
       </section>
 
-      <section className="bg-[#0B1F3A] text-white">
-        <div className="mx-auto max-w-5xl px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8">
+      <section className="bg-white px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-5xl rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center shadow-card sm:px-10 sm:py-16">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-orange">Your next build starts here</p>
           <h2 className="mx-auto mt-3 max-w-3xl font-heading text-3xl font-bold tracking-tight sm:text-4xl">Learn the tools. Connect the systems. Build something useful.</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-white/70">Explore all five modules and work through the projects at your own pace.</p>
+          <p className="mx-auto mt-4 max-w-2xl text-slate-600">Explore all five modules and work through the projects at your own pace.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <ButtonLink href="#curriculum" size="lg" className="bg-brand-orange px-7 text-white hover:bg-brand-orange/90">Explore the Curriculum <ArrowRight className="ml-2 size-4" /></ButtonLink>
-            <ButtonLink href="/courses" size="lg" variant="outline" className="border-white/30 bg-transparent text-white hover:bg-white/10">Browse Courses</ButtonLink>
+            <ButtonLink href="/courses" size="lg" variant="outline" className="border-slate-200 bg-white text-slate-800 hover:bg-slate-50">Browse Courses</ButtonLink>
           </div>
         </div>
       </section>
