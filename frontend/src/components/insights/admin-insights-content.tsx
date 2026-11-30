@@ -83,6 +83,7 @@ export function AdminInsightsContent() {
               <th className="px-4 py-3">Title</th>
               <th className="px-4 py-3">Author</th>
               <th className="px-4 py-3">Status</th>
+              <th className="px-4 py-3">Publication</th>
               <th className="px-4 py-3">Type</th>
               <th className="px-4 py-3">Topic</th>
               <th className="px-4 py-3">Featured</th>
@@ -98,6 +99,7 @@ export function AdminInsightsContent() {
                 </td>
                 <td className="px-4 py-3">{row.author_name}</td>
                 <td className="px-4 py-3 capitalize">{row.status.replace("_", " ")}</td>
+                <td className="px-4 py-3 text-muted-foreground">{row.status === "scheduled" && row.scheduled_at ? new Date(row.scheduled_at).toLocaleString() : row.published_at ? new Date(row.published_at).toLocaleDateString() : "—"}</td>
                 <td className="px-4 py-3">{row.content_type}</td>
                 <td className="px-4 py-3">{row.category}</td>
                 <td className="px-4 py-3">

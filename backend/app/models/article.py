@@ -20,6 +20,7 @@ class ArticleStatus(str, enum.Enum):
     DRAFT = "draft"
     PENDING_REVIEW = "pending_review"
     PUBLISHED = "published"
+    SCHEDULED = "scheduled"
     ARCHIVED = "archived"
 
 
@@ -97,6 +98,7 @@ class Article(Base):
     featured: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     read_time_minutes: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    scheduled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True, index=True)
     newsletter_sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False

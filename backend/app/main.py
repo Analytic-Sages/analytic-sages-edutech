@@ -11,6 +11,7 @@ from app.core.config import configure_logging, get_settings
 from app.db.session import SessionLocal
 from app.middleware.security_headers import SecurityHeadersMiddleware
 from app.services.email import EmailService
+from app.services.insights import InsightService
 from app.services.billing_reminders import BillingReminderService
 from app.services.payments import PaymentService
 from app.services.seed_bde_classroom import ensure_bde_classroom
@@ -170,6 +171,36 @@ async def _attendance_sync_loop(stop: asyncio.Event) -> None:
             await asyncio.wait_for(stop.wait(), timeout=interval)
 
 
+def _run_insights_publish_sweep() -> None:
+    """Publish scheduled Insights articles that have reached their publication time."""
+    settings = get_settings()
+    db = SessionLocal()
+    try:
+        published = InsightService(db, EmailService(settings)).publish_due_scheduled(limit=20)
+        if published:
+            logger.info("Published %s scheduled Insights article(s).", published)
+    except Exception:
+        db.rollback()
+        logger.exception("Scheduled Insights publishing sweep failed")
+    finally:
+        db.close()
+
+
+async def _insights_publish_loop(stop: asyncio.Event) -> None:
+    """Poll PostgreSQL for due Insights articles; safe across multiple API instances."""
+    interval = 30
+    with suppress(asyncio.TimeoutError):
+        await asyncio.wait_for(stop.wait(), timeout=15)
+
+    while not stop.is_set():
+        try:
+            await asyncio.to_thread(_run_insights_publish_sweep)
+        except Exception:
+            logger.exception("Scheduled Insights publishing loop iteration failed")
+        with suppress(asyncio.TimeoutError):
+            await asyncio.wait_for(stop.wait(), timeout=interval)
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     db = SessionLocal()
@@ -204,6 +235,7 @@ async def lifespan(_app: FastAPI):
     reminders_task = asyncio.create_task(_billing_reminders_loop(stop))
     attendance_task = asyncio.create_task(_attendance_sync_loop(stop))
     close_task = asyncio.create_task(_close_elapsed_loop(stop))
+    insights_task = asyncio.create_task(_insights_publish_loop(stop))
     try:
         yield
     finally:
@@ -212,6 +244,7 @@ async def lifespan(_app: FastAPI):
         reminders_task.cancel()
         attendance_task.cancel()
         close_task.cancel()
+        insights_task.cancel()
         with suppress(asyncio.CancelledError):
             await reconcile_task
         with suppress(asyncio.CancelledError):
@@ -220,6 +253,8 @@ async def lifespan(_app: FastAPI):
             await attendance_task
         with suppress(asyncio.CancelledError):
             await close_task
+        with suppress(asyncio.CancelledError):
+            await insights_task
 
 
 def create_app() -> FastAPI:

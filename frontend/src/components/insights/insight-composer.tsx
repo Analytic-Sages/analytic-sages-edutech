@@ -14,8 +14,10 @@ import {
   INSIGHT_CATEGORIES,
   INSIGHT_CONTENT_TYPES,
   archiveStudioArticle,
+  cancelStudioArticleSchedule,
   emptyArticleBody,
   publishStudioArticle,
+  scheduleStudioArticle,
   returnStudioArticle,
   submitStudioArticle,
   unpublishStudioArticle,
@@ -45,6 +47,11 @@ type DraftSnapshot = {
   blocks: ArticleBlock[];
   savedAt: number;
 };
+
+function toLocalDateTimeInput(value: Date) {
+  const pad = (part: number) => String(part).padStart(2, "0");
+  return `${value.getFullYear()}-${pad(value.getMonth() + 1)}-${pad(value.getDate())}T${pad(value.getHours())}:${pad(value.getMinutes())}`;
+}
 
 function draftKey(articleId: string) {
   return `insights-draft-${articleId}`;
@@ -87,6 +94,10 @@ export function InsightComposer({ article, workspace }: Props) {
     draft ? "Restored your unsaved changes from this browser." : null
   );
   const [status, setStatus] = useState(article.status);
+  const [scheduledAt, setScheduledAt] = useState(
+    article.scheduled_at ? toLocalDateTimeInput(new Date(article.scheduled_at)) : ""
+  );
+  const [scheduleMin] = useState(() => toLocalDateTimeInput(new Date(Date.now() + 60_000)));
   const autosaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const skipNextSnapshot = useRef(true);
 
@@ -181,6 +192,31 @@ export function InsightComposer({ article, workspace }: Props) {
       if (autosaveTimer.current) clearTimeout(autosaveTimer.current);
     };
   }, [title, slug, excerpt, category, contentType, cover, seoTitle, seoDescription, contributors, blocks, article.id]);
+
+  async function schedulePublication() {
+    if (!scheduledAt) {
+      setError("Choose a publication date and time.");
+      return;
+    }
+    const publicationDate = new Date(scheduledAt);
+    if (Number.isNaN(publicationDate.getTime()) || publicationDate.getTime() <= Date.now()) {
+      setError("Choose a publication time in the future.");
+      return;
+    }
+    const saved = await save();
+    if (!saved) return;
+    setSaving(true);
+    try {
+      const next = await scheduleStudioArticle(article.id, publicationDate.toISOString());
+      setStatus(next.status);
+      setScheduledAt(next.scheduled_at ? toLocalDateTimeInput(new Date(next.scheduled_at)) : scheduledAt);
+      setNotice("Article scheduled for publication.");
+    } catch (err) {
+      setError(err instanceof ApiError ? err.detail : "Could not schedule article");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   async function run(action: () => Promise<InsightStudio>, ok: string) {
     const saved = await save();
@@ -374,6 +410,32 @@ export function InsightComposer({ article, workspace }: Props) {
         ) : null}
         {article.can_publish ? (
           <>
+            <div className="w-full rounded-lg border p-4 space-y-3">
+              <div>
+                <Label htmlFor="scheduled-at">Schedule publication</Label>
+                <Input
+                  id="scheduled-at"
+                  type="datetime-local"
+                  value={scheduledAt}
+                  min={scheduleMin}
+                  onChange={(event) => setScheduledAt(event.target.value)}
+                  disabled={saving}
+                />
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Uses your browser&apos;s local timezone. The article will publish automatically at this time.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Button type="button" variant="outline" disabled={saving || !scheduledAt} onClick={() => void schedulePublication()}>
+                  Schedule publication
+                </Button>
+                {status === "scheduled" ? (
+                  <Button type="button" variant="ghost" disabled={saving} onClick={() => void run(() => cancelStudioArticleSchedule(article.id), "Schedule cancelled. Article returned to draft.")}>
+                    Cancel schedule
+                  </Button>
+                ) : null}
+              </div>
+            </div>
             <Button
               type="button"
               className="bg-brand-orange text-white hover:bg-brand-orange/90"
@@ -385,7 +447,7 @@ export function InsightComposer({ article, workspace }: Props) {
                 )
               }
             >
-              Publish
+              Publish now
             </Button>
             <Button
               type="button"

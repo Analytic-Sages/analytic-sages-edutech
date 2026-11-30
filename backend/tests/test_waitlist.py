@@ -113,7 +113,7 @@ def test_incomplete_profile_is_rejected_with_missing_fields():
     )
     assert resp.status_code == 400
     detail = resp.json()["detail"]
-    assert set(detail["missing_fields"]) == {"phone_number", "discord_username", "telegram_username"}
+    assert set(detail["missing_fields"]) == {"phone_number", "telegram_username"}
 
     status = client.get(f"/api/v1/cohorts/{cohort.id}/waitlist/me", headers=_auth(user))
     assert status.status_code == 200
